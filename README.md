@@ -62,7 +62,8 @@ Network endpoints:
 Some tools pass your request to another AI model, and that model writes the result that comes back to Grok:
 
 - **Writing and checking text**: `create_channel_texts` (a post for each channel), `create_persona` and `analyze_persona` (writing personas), `create_carousel` (slide text and layout), and `check_spelling` (spelling fixes) use Google's Gemini models and Anthropic's Claude models. Posteady sends these requests through OpenRouter and Vercel AI Gateway: one is the main route and the other is the backup.
-- **Speech to text**: when `create_carousel` uses a video from your library (`videoMediaId`) or makes video clip cards (`videoClips`), Groq (Whisper) transcribes what is said, with AssemblyAI as a backup. For a YouTube link given as `url`, Posteady reads the video's existing captions instead.
+- **Speech to text**: when `create_carousel` uses a video from your library (`videoMediaId`) or makes video clip cards (`videoClips`), Groq (Whisper) transcribes what is said, with AssemblyAI as a backup. For a YouTube link given as `url` without `videoClips`, Posteady reads the video's existing captions instead.
+- **Client report summaries**: when a report from `create_client_report` includes the `aiSummary` section, the report's metrics and post excerpts go to Anthropic's Claude model through the same routes, and the model writes the summary. A call without `sections` uses the sections last chosen in Posteady for the workspace, and those include `aiSummary` until someone turns it off. A report without `aiSummary` uses no AI model.
 - **Background removal**: `remove_image_background` cuts the subject out of a photo in your Posteady library with BiRefNet, run by fal.ai. It doesn't generate new image content.
 
 The other tools read or change your Posteady data without an AI model. Posteady doesn't use your content to train its own AI models.
