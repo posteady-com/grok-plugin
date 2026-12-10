@@ -52,7 +52,10 @@ You can revoke access anytime from Posteady **Settings → AI agent connections*
 
 The plugin contains only Markdown and JSON. It runs no code on your computer, has no hooks, and stores nothing itself.
 
-It connects to one network endpoint, `https://www.posteady.com/api/mcp`, with the OAuth token you approve. When you use it, Grok sends your requests (post text, media, target accounts, and schedule times) to your Posteady account, and Posteady publishes to the social accounts you connected. Your social account tokens stay on Posteady's servers. How Posteady handles your data is described in the [Privacy Policy](https://www.posteady.com/privacy-policy).
+Network endpoints:
+
+- **Tool calls** go to `https://www.posteady.com/api/mcp` with the OAuth token you approve. Grok sends your requests (post text, target accounts, schedule times, and media IDs) to your Posteady account, and Posteady publishes to the social accounts you connected.
+- **New file uploads** don't go through the MCP endpoint. `create_media_upload` returns a short-lived signed upload URL on Posteady's file storage. Grok sends the file to that URL with an HTTP `PUT`, then calls `confirm_media_upload`. If your network allows only the MCP endpoint, text posts and files already in your Posteady library work, but new uploads fail. Your social account tokens stay on Posteady's servers. How Posteady handles your data is described in the [Privacy Policy](https://www.posteady.com/privacy-policy).
 
 ## Documentation and support
 
