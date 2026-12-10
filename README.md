@@ -57,9 +57,20 @@ Network endpoints:
 - **Tool calls** go to `https://www.posteady.com/api/mcp` with the OAuth token you approve. Grok sends your requests (post text, target accounts, schedule times, and media IDs) to your Posteady account, and Posteady publishes to the social accounts you connected.
 - **New file uploads** don't go through the MCP endpoint. `create_media_upload` returns a short-lived signed upload URL on Posteady's file storage. Grok sends the file to that URL with an HTTP `PUT`, then calls `confirm_media_upload`. If your network allows only the MCP endpoint, text posts and files already in your Posteady library work, but new uploads fail. Your social account tokens stay on Posteady's servers. How Posteady handles your data is described in the [Privacy Policy](https://www.posteady.com/privacy-policy).
 
+## AI models
+
+Some tools pass your request to another AI model, and that model writes the result that comes back to Grok:
+
+- **Writing and checking text**: `create_channel_texts` (a post for each channel), `create_persona` and `analyze_persona` (writing personas), `create_carousel` (slide text and layout), and `check_spelling` (spelling fixes) use Google's Gemini models and Anthropic's Claude models. Posteady sends these requests through OpenRouter and Vercel AI Gateway: one is the main route and the other is the backup.
+- **Speech to text**: when `create_carousel` uses a video from your library (`videoMediaId`) or makes video clip cards (`videoClips`), Groq (Whisper) transcribes what is said, with AssemblyAI as a backup. For a YouTube link given as `url`, Posteady reads the video's existing captions instead.
+- **Background removal**: `remove_image_background` cuts the subject out of a photo in your Posteady library with BiRefNet, run by fal.ai. It doesn't generate new image content.
+
+The other tools read or change your Posteady data without an AI model. Posteady doesn't use your content to train its own AI models.
+
 ## Documentation and support
 
 - [Grok Build connection guide](https://www.posteady.com/docs/en/mcp/grok-build)
 - [Available MCP tools](https://www.posteady.com/docs/en/mcp/capabilities)
 - [Troubleshooting and FAQ](https://www.posteady.com/docs/en/mcp/faq)
-- Support: support@posteady.com
+- [Terms of Service](https://www.posteady.com/terms-of-service) and [Privacy Policy](https://www.posteady.com/privacy-policy)
+- Support: [posteady.com/support](https://www.posteady.com/support) or support@posteady.com
