@@ -1,0 +1,19 @@
+{
+  "name": "posteady",
+  "version": "1.0.0",
+  "description": "Draft, schedule, publish, and analyze social media posts across Threads, Instagram, X, LinkedIn, TikTok, YouTube, and Facebook through Posteady's hosted MCP server. Sign in with your Posteady account on first connect; no API key needed.",
+  "author": {
+    "name": "Truewood Labs",
+    "url": "https://www.posteady.com"
+  },
+  "homepage": "https://www.posteady.com/docs/en/mcp/grok-build",
+  "repository": "https://github.com/posteady-com/grok-plugin",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "posteady",
+    "posteady mcp",
+    "posteady scheduler",
+    "posteady social media"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "posteady": {
+      "type": "http",
+      "url": "https://www.posteady.com/api/mcp"
+    }
+  }
+}

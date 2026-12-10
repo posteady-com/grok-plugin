@@ -1,0 +1,62 @@
+# Posteady
+
+Connect Grok Build and Grok Bot to **Posteady** to draft, schedule, publish, and analyze social media posts across Threads, Instagram, X (Twitter), LinkedIn, TikTok, YouTube, and Facebook without leaving your agent.
+
+The plugin bundles Posteady's hosted MCP server with two skills that tell Grok how to use it: one for writing and scheduling posts, and one for reading post performance.
+
+## Prerequisites
+
+- A [Posteady](https://www.posteady.com) account on the **Scheduler plan or above**.
+  - Analytics, comments, direct messages, mentions, and saved replies require **Creator or above** (X DMs require **Pro or above**).
+- Connected social media accounts in your Posteady workspace (or generate an account connection link directly from chat).
+
+## Install
+
+- **Grok Build (Agents Window)**: open **Customize**, search the marketplace for **Posteady**, and install it.
+- **Grok Build (Terminal UI)**: open `/plugins`, find **posteady** in the **Marketplace** tab, and install it.
+- **Grok Bot**: add **Posteady** from the [Grok Marketplace](https://grok.com/marketplace/plugins).
+
+To try the plugin from this repository instead, clone it into `~/.cursor/plugins/local/posteady` and reload Grok Build, or start the Terminal UI with `grok --plugin-dir <path-to-this-repository>`.
+
+## Connect Posteady
+
+No API keys are needed. Posteady's MCP server (`https://www.posteady.com/api/mcp`) supports **OAuth 2.1 with PKCE and Dynamic Client Registration (RFC 7591)**.
+
+1. When Grok first connects to the `posteady` MCP server, it opens Posteady in your browser.
+2. Sign in to Posteady, review the workspace on the approval screen, and click **Allow**.
+
+You can revoke access anytime from Posteady **Settings → AI agent connections**.
+
+## What's included
+
+### Remote MCP server (`posteady`)
+
+- **Publishing and scheduling**: publish immediately, schedule single or batch posts, use posting-schedule slots (`next_free_slot`), create recurring series, save drafts, and manage auto-reposts.
+- **Multi-channel content**: adapt one source into persona-matched posts for each channel, create carousels from templates and stock photos, check spelling, and upload media.
+- **Analytics**: read post metrics, account follower growth, and best posting times by hour.
+- **Engagement and approvals**: read and reply to comments, mentions, and DMs; manage saved replies; review and approve scheduled posts; and create client review or account-connect links.
+
+### Skills
+
+- **`posteady-publish`**: checks the target workspace and connected accounts, tailors copy for each platform, and shows the final post, accounts, and time for your confirmation before it schedules or publishes.
+- **`posteady-analytics`**: reads every post in a date window, follower changes, and posting-time history, then summarizes what performed and when to post next.
+
+## Example prompts
+
+- *"List my connected Posteady accounts and upcoming scheduled posts."*
+- *"Write a launch update from our recent release commits and schedule it on Threads, X, and LinkedIn for tomorrow at 9 AM."*
+- *"Summarize my post performance over the past 7 days, then suggest the best times to post."*
+- *"Show pending posts waiting for my approval."*
+
+## Data
+
+The plugin contains only Markdown and JSON. It runs no code on your computer, has no hooks, and stores nothing itself.
+
+It connects to one network endpoint, `https://www.posteady.com/api/mcp`, with the OAuth token you approve. When you use it, Grok sends your requests (post text, media, target accounts, and schedule times) to your Posteady account, and Posteady publishes to the social accounts you connected. Your social account tokens stay on Posteady's servers. How Posteady handles your data is described in the [Privacy Policy](https://www.posteady.com/privacy-policy).
+
+## Documentation and support
+
+- [Grok Build connection guide](https://www.posteady.com/docs/en/mcp/grok-build)
+- [Available MCP tools](https://www.posteady.com/docs/en/mcp/capabilities)
+- [Troubleshooting and FAQ](https://www.posteady.com/docs/en/mcp/faq)
+- Support: support@posteady.com
